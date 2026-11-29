@@ -1977,3 +1977,23 @@ dd { margin: 0; }
   .navy-head .site-header:not(.is-scrolled) .dock a[aria-current="page"] .nav-ico { color: #2D55E6; }
 }
 .clients-wall li:has(img[src*="pmi"]) img { max-height: 2.4rem; } .clients-wall li:has(img[src*="healthhub"]) img { max-height: 2.6rem; }
+/* Mobile tab bar: one fixed navy look in both themes and scroll states, so labels never blend into the bar */
+@media (max-width: 720px) {
+  .main-nav .dock { background: #13213D !important; box-shadow: 0 12px 30px -8px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1) inset !important; }
+  .main-nav .dock a, .main-nav .dock.is-peek a[aria-current="page"]:not(:hover) { color: rgba(238,242,250,.8) !important; }
+  .main-nav .dock a:hover { color: #fff !important; }
+  .main-nav .dock a .nav-ico { color: currentColor !important; }
+  .main-nav .dock a[aria-current="page"] { color: #13213D !important; }
+  .main-nav .dock a[aria-current="page"] .nav-ico { color: #2D55E6 !important; }
+  .main-nav .dock .dock-ind, .main-nav .dock.is-peek .dock-ind { background: #F3F5F9 !important; box-shadow: 0 2px 0 0 #F2B843 inset !important; }
+}
+/* Phones: a blurred header becomes the containing block for fixed children, which pulled the tab bar to the top once scrolled. Use a solid header instead. */
+@media (max-width: 720px) {
+  .site-header, .site-header.is-scrolled { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .site-header.is-scrolled { background: color-mix(in srgb, var(--paper) 97%, transparent); }
+  .site-footer { padding-bottom: 4.5rem; } /* keep the last links clear of the back-to-top chip */
+}
+@media (max-width: 720px) {
+  .site-header.is-scrolled { background: var(--paper) !important; }
+}
+@media (pointer: coarse) { .scan-tip { display: none; } } /* touch users get the 8-bit view button instead */
