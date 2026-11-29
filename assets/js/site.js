@@ -39,6 +39,15 @@
   document.querySelectorAll('[data-duration]').forEach(function (el) {
     var r = byId[el.dataset.duration]; if (r) el.textContent = duration(r.start, r.end);
   });
+  /* Time in a role, written out: "3 months", "1 year", "1 year 4 months" */
+  document.querySelectorAll('[data-tenure]').forEach(function (el) {
+    var r = byId[el.dataset.tenure]; if (!r) return;
+    var total = Math.max(1, Math.round(endM(r.end) - m(r.start)));
+    var y = Math.floor(total / 12), mo = total % 12, out = [];
+    if (y) out.push(y + (y === 1 ? ' year' : ' years'));
+    if (mo) out.push(mo + (mo === 1 ? ' month' : ' months'));
+    el.textContent = out.join(' ');
+  });
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = now.getFullYear(); });
 
   /* ---------- Logos: try each source, then the site favicon, then a monogram ---------- */
