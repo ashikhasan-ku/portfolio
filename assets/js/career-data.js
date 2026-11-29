@@ -22,7 +22,7 @@ window.CAREER = {
       id: "bs23",
       company: "Brain Station 23",
       title: "Project Manager",
-      team: "Telco & PHP–Node–Cloud",
+      team: "Telco and PHP, Node & Cloud",
       start: "2026-09",
       end: "now",
       domain: "brainstation-23.com",
