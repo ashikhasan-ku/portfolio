@@ -299,7 +299,7 @@ a:hover { color: var(--plan); }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin-top: 1.75rem; }
 .metric { padding: 1.1rem 1.15rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--rule); }
 .metric b { display: block; font: 680 2rem/1 var(--font-display); letter-spacing: -0.03em; color: var(--plan); }
-.metric span { display: block; margin-top: .45rem; font-size: .88rem; color: var(--slate); line-height: 1.35; }
+.metric > span { display: block; margin-top: .45rem; font-size: .88rem; color: var(--slate); line-height: 1.35; }
 .did { list-style: none; display: grid; gap: .7rem; margin-top: 1.75rem; max-width: 70ch; }
 .did li { position: relative; padding-left: 1.5rem; line-height: 1.55; }
 .did li::before { content: ""; position: absolute; left: 0; top: .66em; width: .75rem; height: 3px; border-radius: 2px; background: var(--plan); }
