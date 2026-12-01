@@ -40,7 +40,7 @@
   --step-4: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
   --step-5: clamp(3rem, 1.6rem + 6vw, 6.5rem);
 
-  --space-section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --space-section: clamp(3.5rem, 2.5rem + 3.5vw, 5.75rem);
   --r-s: 8px;
   --r-m: 16px;
   --r-l: 24px;
@@ -48,16 +48,16 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --paper: #0C1424; --surface: #131E33; --tint: #101A2D; --ink: #E8EDF7; --slate: #A2ADC3;
+  --paper: #0F182B; --surface: #172440; --tint: #15213B; --ink: #E8EDF7; --slate: #A2ADC3;
   --rule: #24324D; --plan: #7C9BFF; --plan-soft: #1F3366; --milestone: #F2B843;
-  --navy: #0A1222; --navy-2: #101B33;
+  --navy: #070C18; --navy-2: #0D1528;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0C1424; --surface: #131E33; --tint: #101A2D; --ink: #E8EDF7; --slate: #A2ADC3;
+    --paper: #0F182B; --surface: #172440; --tint: #15213B; --ink: #E8EDF7; --slate: #A2ADC3;
     --rule: #24324D; --plan: #7C9BFF; --plan-soft: #1F3366; --milestone: #F2B843;
-    --navy: #0A1222; --navy-2: #101B33;
+    --navy: #070C18; --navy-2: #0D1528;
     color-scheme: dark;
   }
 }
@@ -1997,3 +1997,7 @@ dd { margin: 0; }
   .site-header.is-scrolled { background: var(--paper) !important; }
 }
 @media (pointer: coarse) { .scan-tip { display: none; } } /* touch users get the 8-bit view button instead */
+
+/* Section edges: in dark mode a hairline marks where one band ends and the next begins */
+[data-theme="dark"] .band-tint, [data-theme="dark"] .section-tint { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(255,255,255,.06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .band-tint, :root:not([data-theme="light"]) .section-tint { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(255,255,255,.06); } }
